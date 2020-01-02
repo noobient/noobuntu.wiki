@@ -24,3 +24,15 @@ sudo usermod -a -G wireshark user.name
 ```
 
 The user will have to log out and log back in.
+
+## Default Shell
+
+To change the default shell for someone, edit the user's `loginShell` attribute in AD with the full path to the desired shell, e.g. `/bin/zsh`.
+
+Once done with the AD change, erase the SSSD cache on the client:
+
+```
+sudo sssctl cache-remove
+```
+
+Then the user needs to log out and log back in for the changes to take effect.
