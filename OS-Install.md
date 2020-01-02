@@ -1,6 +1,8 @@
-# Single Boot
+# Installer
 
 Create an [Ubuntu 18.04 UEFI Network Installer](https://noobient.com/2019/06/25/ubuntu-18-04-uefi-network-installer/), and copy the contents of the `ubuntu` folder to a FAT32 formatted pendrive.
+
+# Single Boot
 
 Boot the pendrive via UEFI, and complete the installation using the **Erase disk and install Ubuntu** / **Encrypt the new Ubuntu installation for security** option. **Make sure to set the hostname properly!**
 
