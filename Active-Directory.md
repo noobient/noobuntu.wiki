@@ -1,5 +1,3 @@
-# Active Directory
-
 **Note:** this should be performed exclusively by IT, since it requires Domain Join rights. Therefore, if regular users attempt to run it, it **will** fail.
 
 Prepare the workstation to join the domain:
