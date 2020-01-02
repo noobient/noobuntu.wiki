@@ -1,7 +1,7 @@
 <ul>
-  <li>Home
+  <li>[[Home]]
     <ul>
-      <li>Hardware</li>
+      <li>[[Hardware]]</li>
     </ul>
   </li>
 </ul>
