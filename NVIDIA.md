@@ -1,5 +1,3 @@
-# NVIDIA
-
 To install just the NVIDIA driver:
 
 ```
