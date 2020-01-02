@@ -1,1 +1,1 @@
-Welcome to the noobuntu wiki!
+Welcome to the Noobuntu wiki!
