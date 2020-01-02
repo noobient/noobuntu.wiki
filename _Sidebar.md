@@ -1,5 +1,5 @@
 <ul>
-  <li>[[Home]]
+  <li>[[Noobuntu]]
     <ul>
       <li>[[Hardware]]</li>
     </ul>
