@@ -1,7 +1,7 @@
 <ul>
   <li>[[Hardware]]</li>
   <li>[[OS Install]]</li>
-  <li>[[Noobuntu|Home]]
+  <li>Noobuntu
     <ul>
       <li>[[Active Directory]]</li>
       <li>[[NVIDIA]]</li>
