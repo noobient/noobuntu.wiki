@@ -1,3 +1,5 @@
+# TPM 2
+
 Make sure that TPM2 (Trusted Platform Module, Trusted Computing, Security Device, ...) is enabled in UEFI. Also check if it's detected by the OS:
 
 ```
@@ -47,4 +49,12 @@ Slot 0 is used during install, so slot 1 is usually the one used by Clevis. Perf
 ```
 sudo clevis luks unbind -d /dev/nvme0n1p3 -s 1
 sudo cryptsetup luksKillSlot /dev/nvme0n1p3 1
+```
+
+# TPM 1.2 or none
+
+You need to add a manual key to the device, e.g.:
+
+```
+sudo cryptsetup luksAddKey /dev/nvme0n1p3
 ```
