@@ -12,6 +12,7 @@ Usage
       <li>[[Development Environment]]</li>
       <ul>
         <li>[[Full Disk Encryption]]</li>
+        <li>[[Locale]]</li>
       </ul>
     </ul>
   </li>
