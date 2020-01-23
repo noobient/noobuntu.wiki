@@ -16,7 +16,9 @@ Highlighted apps:
 
 - [Discord](https://flathub.org/apps/details/com.discordapp.Discord)
 - [Slack](https://flathub.org/apps/details/com.slack.Slack)
+- [SmartGit](https://flathub.org/apps/details/com.syntevo.SmartGit)
 - [Spotify](https://flathub.org/apps/details/com.spotify.Client)
 - [Steam](https://flathub.org/apps/details/com.valvesoftware.Steam)
+- [Sublime Text](https://flathub.org/apps/details/com.sublimetext.three)
 - [Telegram](https://flathub.org/apps/details/org.telegram.desktop)
 - [Viber](https://flathub.org/apps/details/com.viber.Viber)
