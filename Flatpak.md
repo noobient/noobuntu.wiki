@@ -11,3 +11,12 @@ flatpak install flathub org.telegram.desktop --user
 ```
 
 Then you can start it as usually, from the GNOME Applications menu.
+
+Highlighted apps:
+
+- [Discord](https://flathub.org/apps/details/com.discordapp.Discord)
+- [Slack](https://flathub.org/apps/details/com.slack.Slack)
+- [Spotify](https://flathub.org/apps/details/com.spotify.Client)
+- [Steam](https://flathub.org/apps/details/com.valvesoftware.Steam)
+- [Telegram](https://flathub.org/apps/details/org.telegram.desktop)
+- [Viber](https://flathub.org/apps/details/com.viber.Viber)
