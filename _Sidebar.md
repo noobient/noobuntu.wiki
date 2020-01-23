@@ -1,4 +1,4 @@
-Usage
+Deployment
 
 <ul>
   <li>[[Hardware]]</li>
@@ -16,6 +16,12 @@ Usage
       </ul>
     </ul>
   </li>
+</ul>
+
+Usage
+
+<ul>
+  <li>[[Flatpak]]</li>
 </ul>
 
 Development
