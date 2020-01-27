@@ -15,6 +15,7 @@ Then you can start it as usually, from the GNOME Applications menu.
 Highlighted apps:
 
 - [Discord](https://flathub.org/apps/details/com.discordapp.Discord)
+- [GitKraken](https://flathub.org/apps/details/com.axosoft.GitKraken)
 - [Slack](https://flathub.org/apps/details/com.slack.Slack)
 - [SmartGit](https://flathub.org/apps/details/com.syntevo.SmartGit)
 - [Spotify](https://flathub.org/apps/details/com.spotify.Client)
