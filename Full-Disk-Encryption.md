@@ -53,7 +53,13 @@ sudo cryptsetup luksKillSlot /dev/nvme0n1p3 1
 
 # TPM 1.2 or none
 
-You need to add a manual key to the device, e.g.:
+If the computer has wired connectivity, set up a [Tang](https://github.com/latchset/tang) server and use that for network unlock:
+
+```
+sudo clevis luks bind -d /dev/nvme0n1p3 tang '{"url": "http://tang.foobar.com"}'
+```
+
+If wired networking is not an option, you need to add a manual key to the device, e.g.:
 
 ```
 sudo cryptsetup luksAddKey /dev/nvme0n1p3
