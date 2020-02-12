@@ -57,6 +57,7 @@ If the computer has wired connectivity, set up a [Tang](https://github.com/latch
 
 ```
 sudo clevis luks bind -d /dev/nvme0n1p3 tang '{"url": "http://tang.foobar.com"}'
+sudo update-initramfs -c -k all
 ```
 
 If wired networking is not an option, you need to add a manual key to the device, e.g.:
