@@ -28,7 +28,7 @@ If login fails for certain users, try leaving the domain, clearing the SSSD cach
 sudo realm leave
 sudo systemctl stop sssd
 sudo find /var/lib/sss/ -name '*.ldb' -delete
-systemctl stop realmd
+sudo systemctl stop realmd
 sudo realm join
 sudo reboot
 ```
