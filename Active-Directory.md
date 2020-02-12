@@ -19,3 +19,16 @@ sudo realm join --user <user.name>
 ```
 
 If not, it may be laggy network, imperfect drivers, disabled promiscuous mode in virtualization etc. Try joining explicitly, i.e. `sudo realm join ad.foobar.com`.
+
+# Troubleshooting
+
+If login fails for certain users, try leaving the domain, clearing the SSSD cache, then joining again:
+
+```
+sudo realm leave
+sudo systemctl stop sssd
+sudo find /var/lib/sss/ -name '*.ldb' -delete
+systemctl stop realmd
+sudo realm join
+sudo reboot
+```
