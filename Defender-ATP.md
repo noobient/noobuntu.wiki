@@ -14,6 +14,8 @@ Or perform a health check:
 mdatp --health
 ```
 
+The `mdatp` daemon's log files are stored under `/var/log/microsoft/mdatp`.
+
 The current Linux systems running Defender ATP can be managed in the [Microsoft Defender Security Center](https://securitycenter.windows.com/machines?filters=osPlatforms%3DLinux).
 
 You can see Defender ATP in action by downloading the [EICAR test virus](https://www.ikarussecurity.com/en/private-customers/download-test-viruses/).
