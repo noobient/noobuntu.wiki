@@ -24,3 +24,4 @@ Highlighted apps:
 - [Sublime Text](https://flathub.org/apps/details/com.sublimetext.three)
 - [Telegram](https://flathub.org/apps/details/org.telegram.desktop)
 - [Viber](https://flathub.org/apps/details/com.viber.Viber)
+- [WPS Office](https://flathub.org/apps/details/com.wps.Office)
