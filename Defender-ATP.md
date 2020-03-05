@@ -1,0 +1,17 @@
+Obtain the onboarding package as explained in [Download the onboarding package](https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/linux-install-with-ansible#download-the-onboarding-package), and extract the included `mdatp_onboard.json` to `ansible/roles/devenv/files`.
+
+Then run the `devenv` playbook and Defender ATP should be up and running.
+
+You can try running a connectivity test:
+
+```
+mdatp --connectivity-test
+```
+
+Or perform a health check:
+
+```
+mdatp --health
+```
+
+The current Linux systems running Defender ATP can be managed in the [Microsoft Defender Security Center](https://securitycenter.windows.com/machines?filters=osPlatforms%3DLinux).
