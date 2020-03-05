@@ -11,6 +11,7 @@ Deployment
       <li>[[IT]]</li>
       <li>[[Development Environment]]</li>
       <ul>
+        <li>[[Defender ATP]]</li>
         <li>[[Full Disk Encryption]]</li>
         <li>[[Locale]]</li>
       </ul>
