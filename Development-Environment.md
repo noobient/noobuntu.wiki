@@ -13,6 +13,12 @@ sudo usermod -a -G docker user.name
 sudo systemctl restart docker.service
 ```
 
+If they need `docker-compose`, they can install with:
+
+```
+pip install --user docker-compose
+```
+
 The user will have to log out and log back in.
 
 ## Wireshark
