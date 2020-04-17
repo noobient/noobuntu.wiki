@@ -16,7 +16,7 @@ sudo systemctl restart docker.service
 If they need `docker-compose`, they can install with:
 
 ```
-pip install --user docker-compose
+pip3 install --user docker-compose
 ```
 
 The user will have to log out and log back in.
