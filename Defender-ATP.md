@@ -1,4 +1,4 @@
-Obtain the onboarding package as explained in [Download the onboarding package](https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/linux-install-with-ansible#download-the-onboarding-package), and extract the included `mdatp_onboard.json` to `ansible/roles/devenv/files`.
+Obtain the onboarding package as explained in [Download the onboarding package](https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/linux-install-with-ansible#download-the-onboarding-package), extract the included `mdatp_onboard.json` to `ansible/roles/devenv/files`, and set `mdatp_deploy` to `True` in `ansible/roles/devenv/vars/main.yml`.
 
 Then run the `devenv` playbook and Defender ATP should be up and running.
 
