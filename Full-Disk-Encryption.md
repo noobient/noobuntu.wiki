@@ -53,12 +53,28 @@ sudo cryptsetup luksKillSlot /dev/nvme0n1p3 1
 
 # TPM 1.2 or none
 
+## Tang
+
 If the computer has wired connectivity, set up a [Tang](https://github.com/latchset/tang) server and use that for network unlock:
 
 ```
 sudo clevis luks bind -d /dev/nvme0n1p3 tang '{"url": "http://tang.foobar.com"}'
 sudo update-initramfs -c -k all
 ```
+
+If the machine has multiple interfaces, the boot environment might try to bring up the wrong interface during unlock. In this case, you can force the proper interface to be used by editing `/etc/default/grub` like so (`eno1` is an example interface, change as needed):
+
+```
+GRUB_CMDLINE_LINUX="ip=:::::eno1:dhcp:"
+```
+
+Then run
+
+```
+sudo update-grub
+```
+
+## Password
 
 If wired networking is not an option, you need to add a manual key to the device, e.g.:
 
