@@ -1,3 +1,17 @@
+# Passphrase
+
+After installation, find the encrypted disk's device name:
+
+```
+luks_device="/dev/$(lsblk --fs | grep crypto_LUKS | awk '{print $1}' | tr -cd '[:alnum:]')"
+```
+
+Change the stock LUKS key with:
+
+```
+sudo cryptsetup luksChangeKey "${luks_device}"
+```
+
 # TPM 2
 
 Make sure that TPM2 (Trusted Platform Module, Trusted Computing, Security Device, ...) is enabled in UEFI. Also check if it's detected by the OS:
@@ -9,16 +23,10 @@ $ dmesg | grep -i tpm
 
 Verify that it's a TPM2 device, **1.2 or below will not work**.
 
-Boot into Linux, and find the encrypted disk's device name:
+Boot into Linux, and bind LUKS to the TPM2 module. Example:
 
 ```
-lsblk --fs | grep crypto_LUKS
-```
-
-Then bind LUKS to the TPM2 module. Example (change the device name accordingly):
-
-```
-sudo clevis luks bind -d /dev/nvme0n1p3 tpm2 '{"pcr_ids":"7"}'
+sudo clevis luks bind -d "${luks_device}" tpm2 '{"pcr_ids":"7"}'
 ```
 
 If you receive the following warning, just accept it with `y`:
@@ -41,14 +49,14 @@ sudo update-initramfs -c -k all
 If something goes wrong with the bind, e.g. automatic unlock doesn't happen during boot, find out which LUKS slots are occupied:
 
 ```
-sudo cryptsetup luksDump /dev/nvme0n1p3
+sudo cryptsetup luksDump "${luks_device}"
 ```
 
 Slot 0 is used during install, so slot 1 is usually the one used by Clevis. Perform the unbind with (change the slot ID accordingly):
 
 ```
-sudo clevis luks unbind -d /dev/nvme0n1p3 -s 1
-sudo cryptsetup luksKillSlot /dev/nvme0n1p3 1
+sudo clevis luks unbind -d "${luks_device}" -s 1
+sudo cryptsetup luksKillSlot "${luks_device}" 1
 ```
 
 # TPM 1.2 or none
@@ -58,7 +66,7 @@ sudo cryptsetup luksKillSlot /dev/nvme0n1p3 1
 If the computer has wired connectivity, set up a [Tang](https://github.com/latchset/tang) server and use that for network unlock:
 
 ```
-sudo clevis luks bind -d /dev/nvme0n1p3 tang '{"url": "http://tang.foobar.com"}'
+sudo clevis luks bind -d "${luks_device}" tang '{"url": "http://tang.foobar.com"}'
 sudo update-initramfs -c -k all
 ```
 
@@ -79,5 +87,5 @@ sudo update-grub
 If wired networking is not an option, you need to add a manual key to the device, e.g.:
 
 ```
-sudo cryptsetup luksAddKey /dev/nvme0n1p3
+sudo cryptsetup luksAddKey "${luks_device}"
 ```
