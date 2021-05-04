@@ -12,7 +12,9 @@ Change the stock LUKS key with:
 sudo cryptsetup luksChangeKey "${luks_device}"
 ```
 
-# TPM 2
+# Automatic Unlock
+
+## TPM 2
 
 Make sure that TPM2 (Trusted Platform Module, Trusted Computing, Security Device, ...) is enabled in UEFI. Also check if it's detected by the OS:
 
@@ -58,8 +60,6 @@ Slot 0 is used during install, so slot 1 is usually the one used by Clevis. Perf
 sudo clevis luks unbind -d "${luks_device}" -s 1
 sudo cryptsetup luksKillSlot "${luks_device}" 1
 ```
-
-# TPM 1.2 or none
 
 ## Tang
 
