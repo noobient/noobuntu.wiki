@@ -48,19 +48,6 @@ Then apply the changes to the initrd:
 sudo update-initramfs -c -k all
 ```
 
-If something goes wrong with the bind, e.g. automatic unlock doesn't happen during boot, find out which LUKS slots are occupied:
-
-```
-sudo cryptsetup luksDump "${luks_device}"
-```
-
-Slot 0 is used during install, so slot 1 is usually the one used by Clevis. Perform the unbind with (change the slot ID accordingly):
-
-```
-sudo clevis luks unbind -d "${luks_device}" -s 1
-sudo cryptsetup luksKillSlot "${luks_device}" 1
-```
-
 ## Tang
 
 If the computer has wired connectivity, set up a [Tang](https://github.com/latchset/tang) server and use that for network unlock:
@@ -88,4 +75,25 @@ If wired networking is not an option, you need to add a manual key to the device
 
 ```
 sudo cryptsetup luksAddKey "${luks_device}"
+```
+
+# Troubleshooting
+
+If something goes wrong with the bind, e.g. automatic unlock doesn't happen during boot, you can check LUKS state with:
+
+```
+sudo cryptsetup luksDump "${luks_device}"
+```
+
+The slot being used by Clevis can be deretmined with:
+
+```
+clevis_slot=$(sudo cryptsetup luksDump "${luks_device}" | grep -i clevis -A1 | grep -iv clevis | awk '{print $2}')
+```
+
+Then you can perform the unbind with:
+
+```
+sudo clevis luks unbind -d "${luks_device}" -s "${clevis_slot}"
+sudo cryptsetup luksKillSlot "${luks_device}" "${clevis_slot}"
 ```
