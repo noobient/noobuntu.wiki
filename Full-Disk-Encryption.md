@@ -6,11 +6,19 @@ After installation, find the encrypted disk's device name:
 luks_device="/dev/$(lsblk --fs | grep crypto_LUKS | awk '{print $1}' | tr -cd '[:alnum:]')"
 ```
 
-Change the stock LUKS key with:
+Add a new proper LUKS key:
 
 ```
-sudo cryptsetup luksChangeKey "${luks_device}"
+sudo cryptsetup luksAddKey "${luks_device}"
 ```
+
+Then remove the default placeholder key:
+
+```
+sudo cryptsetup luksRemoveKey "${luks_device}"
+```
+
+Do **not** use `luksChangeKey`, it's broken on Ubuntu 20.04.2.
 
 # Automatic Unlock
 
