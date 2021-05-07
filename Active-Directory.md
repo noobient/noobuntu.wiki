@@ -1,4 +1,18 @@
-**Note:** this should be performed exclusively by IT, since it requires Domain Join rights. Therefore, if regular users attempt to run it, it **will** fail.
+# Hostname
+
+After installation, modify the hostname with (adjust the hostname accordingly):
+
+```
+sudo hostnamectl set-hostname foo999linux.ad.foobar.com
+```
+
+Then reboot.
+
+# Domain Join
+
+**Note:** this should be performed exclusively by IT, since it requires Domain Join rights. Therefore, if regular users attempt to run it, it will probably fail.
+
+Set up your AD variables via `ansible/roles/ad/vars/main.yml`.
 
 Prepare the workstation to join the domain:
 
