@@ -93,7 +93,7 @@ If something goes wrong with the bind, e.g. automatic unlock doesn't happen duri
 sudo cryptsetup luksDump "${luks_device}"
 ```
 
-The slot being used by Clevis can be deretmined with:
+The slot being used by Clevis can be determined with:
 
 ```
 clevis_slot=$(sudo cryptsetup luksDump "${luks_device}" | grep -i clevis -A1 | grep -iv clevis | awk '{print $2}')
