@@ -65,6 +65,26 @@ sudo clevis luks bind -d "${luks_device}" tang '{"url": "http://tang.foobar.com"
 sudo update-initramfs -c -k all
 ```
 
+If DNS resolution fails during boot (and this the disk is not unlocked), create the `/etc/initramfs-tools/hooks/fix_add_dns` file, make it executable, and add the following:
+
+```
+#!/bin/sh
+. /usr/share/initramfs-tools/hook-functions
+
+local_libdir="/lib/x86_64-linux-gnu"
+local_found="" lib="" f=""
+for lib in libnss_files libnss_dns libresolv; do
+    local_found=""
+    for f in "$local_libdir/$lib.so".?; do
+        [ -e "$f" ] || continue
+        [ "$verbose" = "y" ] && echo "dns: $lib: $f"
+        copy_file library "$f"
+        local_found="$f"
+    done
+    [ -n "$local_found" ] || echo "WARNING: no $local_libdir/$lib.? file" 1>&2
+done
+```
+
 If the machine has multiple interfaces, the boot environment might try to bring up the wrong interface during unlock. In this case, you can force the proper interface to be used by editing `/etc/default/grub` like so (`eno1` is an example interface, change as needed):
 
 ```
