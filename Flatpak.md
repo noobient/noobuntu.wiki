@@ -16,6 +16,7 @@ Highlighted apps:
 
 - [Discord](https://flathub.org/apps/details/com.discordapp.Discord)
 - [GitKraken](https://flathub.org/apps/details/com.axosoft.GitKraken)
+- [GNOME Network Displays](https://flathub.org/apps/details/org.gnome.NetworkDisplays)
 - [Signal](https://flathub.org/apps/details/org.signal.Signal)
 - [Slack](https://flathub.org/apps/details/com.slack.Slack)
 - [SmartGit](https://flathub.org/apps/details/com.syntevo.SmartGit)
