@@ -1,13 +1,15 @@
 # Shell commands
 
-Bad:
+> Specify the command as an argument instead of inline.
+
+- Bad:
 
 ```
 - name: Check if release upgrader is installed
   shell: apt list --installed | grep ubuntu-release-upgrader-core
 ```
 
-Good:
+- Good:
 
 ```
 - name: Check if release upgrader is installed
@@ -17,15 +19,15 @@ Good:
 
 # Ignoring failures
 
-Use `failed_when` instead of `ignore_errors`.
+> Use `failed_when` instead of `ignore_errors`.
 
-Bad:
+- Bad:
 
 ```
   ignore_errors: false
 ```
 
-Good:
+- Good:
 
 ```
   failed_when: false
@@ -33,16 +35,60 @@ Good:
 
 # Booleans
 
-Use `true` and `false` instead of `yes` and `no`. Also don't capitalize them.
+> Use `true` and `false` instead of `yes` and `no`. Also don't capitalize them.
 
-Bad:
+- Bad:
 
 ```
-  failed_when: No
+  failed_when: no
+```
+```
+  failed_when: False
 ```
 
-Good:
+- Good:
 
 ```
   failed_when: false
+```
+
+# File mode
+
+> Use explicit leading zero and enclose in apostrophes.
+
+- Bad:
+
+```
+mode: 644
+```
+```
+mode: 0644
+```
+
+- Good:
+
+```
+mode: '0644'
+```
+
+# Package installs
+
+> Only DNF-based EL distros are supported. Also, don't rely on distro name, decide by package manager.
+
+- Bad:
+
+```
+when: ansible_distribution == 'Ubuntu'
+```
+```
+when: (ansible_distribution == 'CentOS' or ansible_distribution == 'RedHat')
+```
+
+- Good:
+
+```
+when: ansible_pkg_mgr == 'apt'
+```
+```
+when: ansible_pkg_mgr == 'dnf'
 ```
