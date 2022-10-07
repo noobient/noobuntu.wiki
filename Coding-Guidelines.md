@@ -73,7 +73,7 @@ mode: '0644'
 
 # OS Detection
 
-> Only DNF-based EL distros are supported. Also, don't rely on distro name, decide by package manager.
+> Only DNF-based EL distros are supported. Also, don't rely on distro name, decide by package manager, unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.
 
 - Bad:
 
