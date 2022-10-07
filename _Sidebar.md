@@ -28,6 +28,7 @@ Usage
 Development
 
 <ul>
+  <li>[[Coding Guidelines]]</li>
   <li>Drivers
     <ul>
       <li>[[tn40xx]]</li>
