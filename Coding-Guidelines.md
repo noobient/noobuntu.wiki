@@ -1,4 +1,4 @@
-# Shell commands
+# Shell Commands
 
 > Specify the command as an argument instead of inline.
 
@@ -17,7 +17,7 @@
     cmd: apt list --installed | grep ubuntu-release-upgrader-core
 ```
 
-# Ignoring failures
+# Ignoring Failures
 
 > Use `failed_when` instead of `ignore_errors`.
 
@@ -52,7 +52,7 @@
   failed_when: false
 ```
 
-# File mode
+# File Mode
 
 > Use explicit leading zero and enclose in apostrophes.
 
@@ -71,7 +71,7 @@ mode: 0644
 mode: '0644'
 ```
 
-# Package installs
+# OS Detection
 
 > Only DNF-based EL distros are supported. Also, don't rely on distro name, decide by package manager.
 
