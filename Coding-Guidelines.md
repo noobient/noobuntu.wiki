@@ -92,3 +92,23 @@ when: ansible_pkg_mgr == 'apt'
 ```
 when: ansible_pkg_mgr == 'dnf'
 ```
+
+# Loops
+
+> Use `loop` instead of `with_items`.
+
+- Bad
+
+```
+  with_items:
+    - item1
+    - item2
+```
+
+- Good
+
+```
+  loop:
+    - item1
+    - item2
+```
