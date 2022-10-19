@@ -1,12 +1,13 @@
 # Shell Commands
 
 > Specify the command as an argument instead of inline.
+> Have spaces around pipes.
 
 - Bad:
 
 ```
 - name: Check if release upgrader is installed
-  shell: apt list --installed | grep ubuntu-release-upgrader-core
+  shell: apt list --installed|grep ubuntu-release-upgrader-core
 ```
 
 - Good:
