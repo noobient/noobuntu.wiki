@@ -16,14 +16,14 @@ instead of
 - include_role:
     name: firewalld
   vars:
-    - service: 'foo'
-    - port: '1234/tcp'
+    service: 'foo'
+    port: '1234/tcp'
 
 - include_role:
     name: firewalld
   vars:
-    - service: 'foo'
-    - port: '5678/udp'
+    service: 'foo'
+    port: '5678/udp'
 ```
 
 # The issue
@@ -137,8 +137,8 @@ So if you need to call your role with just one element:
 - include_role:
     name: firewalld
   vars:
-    - service: 'foo'
-    - port: '1234/tcp'
+    service: 'foo'
+    port: '1234/tcp'
 ```
 
 If you need multiple:
@@ -147,8 +147,8 @@ If you need multiple:
 - include_role:
     name: firewalld
   vars:
-    - service: "{{ item.service }}"
-    - port: "{{ item.port }}"
+    service: "{{ item.service }}"
+    port: "{{ item.port }}"
   loop:
     - { service: 'foo', port: '1234/tcp' }
     - { service: 'foo', port: '5678/udp' }
@@ -163,8 +163,8 @@ This has various benefits:
 - include_role:
     name: firewalld
   vars:
-    - zone: 'cloudflare'
-    - source: "{{ item }}"
+    zone: 'cloudflare'
+    source: "{{ item }}"
   loop: "{{ cloudflare_ipv6.content.split() }}"
 ```
 
