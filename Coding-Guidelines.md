@@ -1,6 +1,6 @@
 # Reserved Words
 
-The following variable names will conflict with Ansible internals, when used as role variables. I found no trace or mention of these in the docs, this only comes from experience. Sometimes Ansible throws an error when used, other times it silently overrides the value with its own. Avoid them.
+The following variable names will conflict with Ansible internals, when used as role variables. I found no trace or mention of these in the [docs](https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html), this only comes from experience. Sometimes Ansible throws an error when used, other times it silently overrides the value with its own. Avoid them.
 
 - except
 - update
