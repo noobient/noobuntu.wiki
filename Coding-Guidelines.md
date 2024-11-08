@@ -84,7 +84,7 @@ mode: '0644'
 
 > Only DNF-based EL distros are supported.  
 > Don't rely on distro name, to maximize possible compatibility.  
-> Don't use package manager either, because it's `dnf` for Fedora 40 or older, and `dnf5` for 41 and up.  
+> Don't use package manager either, because it may be `yum` or `dnf`. Even among DNF-based distros, it's `dnf` for Fedora 40 or older, and `dnf5` for 41 and up.  
 > Use OS family unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.
 
 - Bad:
