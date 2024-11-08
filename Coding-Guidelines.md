@@ -82,7 +82,10 @@ mode: '0644'
 
 # OS Detection
 
-> Only DNF-based EL distros are supported. Also, don't rely on distro name, decide by OS, or maybe package manager, unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.
+> Only DNF-based EL distros are supported.  
+> Don't rely on distro name, to maximize possible compatibility.  
+> Don't use package manager either, because it's `dnf` for Fedora 40 or older, and `dnf5` for 41 and up.  
+> Use OS family unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.
 
 - Bad:
 
@@ -92,6 +95,12 @@ when: ansible_distribution == 'Ubuntu'
 ```
 when: (ansible_distribution == 'CentOS' or ansible_distribution == 'RedHat')
 ```
+```
+when: ansible_pkg_mgr == 'dnf'
+```
+```
+when: ansible_pkg_mgr == 'apt'
+```
 
 - Good:
 
@@ -100,12 +109,6 @@ when: ansible_os_family == 'RedHat'
 ```
 ```
 when: ansible_os_family == 'Debian'
-```
-```
-when: ansible_pkg_mgr == 'dnf'
-```
-```
-when: ansible_pkg_mgr == 'apt'
 ```
 
 # Loops
