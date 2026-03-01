@@ -85,7 +85,8 @@ mode: '0644'
 > Only DNF-based EL distros are supported.  
 > Don't rely on distro name, to maximize possible compatibility.  
 > Don't use package manager either, because it may be `yum` or `dnf`. Even among DNF-based distros, it's `dnf` for Fedora 40 or older, and `dnf5` for 41 and up.  
-> Use OS family unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.
+> Use OS family unless absolutely necessary. One example is when the package / repo names differ between Fedora and Rocky.  
+> Use `ansible_facts` instead of directly accessing the variables.
 
 - Bad:
 
@@ -105,10 +106,10 @@ when: ansible_pkg_mgr == 'apt'
 - Good:
 
 ```
-when: ansible_os_family == 'RedHat'
+when: ansible_facts['os_family'] == 'RedHat'
 ```
 ```
-when: ansible_os_family == 'Debian'
+when: ansible_facts['os_family'] == 'Debian'
 ```
 
 # Loops
